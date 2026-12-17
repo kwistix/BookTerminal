@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — Книжный терминал</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>
+        body {
+            font-family: 'Calibri', sans-serif;
+            background-color: #FFFFFF;
+            color: #000000;
+        }
+        .header-bar {
+            background-color: #DAA520;
+            padding: 12px 24px;
+        }
+        .btn-accent {
+            background-color: #B8860B;
+            color: #FFFFFF;
+            font-weight: bold;
+            border: none;
+            padding: 8px 18px;
+        }
+        .btn-accent:hover {
+            background-color: #9A7009;
+            color: #FFFFFF;
+        }
+        .old-price {
+            text-decoration: line-through;
+            color: #777777;
+            font-size: 0.95rem;
+        }
+        .new-price {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #000000;
+        }
+        .discount-badge {
+            background-color: #B8860B;
+            color: #FFFFFF;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header class="header-bar d-flex align-items-center mb-4">
+        <img src="~/images/logo.png" alt="Логотип" style="height: 45px; margin-right: 15px;" onerror="this.style.display='none'" />
+        <h3 class="m-0 fw-bold">Книжный терминал — Онлайн-каталог</h3>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-4">
+            @RenderBody()
+        </main>
+    </div>
+</body>
+</html>

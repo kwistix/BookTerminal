@@ -1,0 +1,62 @@
+﻿@page
+@model BookTerminal.Web.Pages.IndexModel
+@{
+    ViewData["Title"] = "Список товаров";
+}
+
+@if (TempData["OrderSuccess"] != null)
+{
+    <div class="alert alert-success fw-bold">
+        @TempData["OrderSuccess"]
+    </div>
+}
+
+<h4 class="fw-bold mb-3">Доступные товары (@Model.Products.Count)</h4>
+
+<div class="d-flex flex-column gap-3">
+    @foreach (var item in Model.Products)
+    {
+        <div class="border rounded p-3 shadow-sm bg-white">
+            <div class="row align-items-center">
+                <!-- Фото и цена со скидкой -->
+                <div class="col-md-2 text-center">
+                    <img src="~/images/@item.Photo" alt="@item.Title"
+                         style="width: 100px; height: 135px; object-fit: contain;"
+                         onerror="this.src='/images/picture.png'" />
+
+                    <div class="mt-2">
+                        @if (item.Discount > 0)
+                        {
+                            <div>
+                                <span class="old-price">@item.Price.ToString("N2") руб.</span>
+                                <span class="discount-badge ms-1">-@item.Discount%</span>
+                            </div>
+                            <div class="new-price">@item.FinalPrice.ToString("N2") руб.</div>
+                        }
+                        else
+                        {
+                            <div class="new-price">@item.Price.ToString("N2") руб.</div>
+                        }
+                    </div>
+                </div>
+
+                <!-- Описание товара -->
+                <div class="col-md-8">
+                    <h5 class="fw-bold">
+                        @item.Title@(string.IsNullOrWhiteSpace(item.Authors) ? "" : $", {item.Authors}")
+                    </h5>
+                    <p class="mb-2 text-muted">@item.Description</p>
+                    <div><strong>Категория:</strong> @item.Category</div>
+                    <div><strong>Производитель:</strong> @item.Manufacturer</div>
+                </div>
+
+                <!-- Кнопка Заказать -->
+                <div class="col-md-2 text-md-end mt-3 mt-md-0">
+                    <a asp-page="/ConfirmOrder" asp-route-article="@item.Article" class="btn btn-accent">
+                        Заказать
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

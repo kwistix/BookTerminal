@@ -1,0 +1,40 @@
+﻿@page
+@model BookTerminal.Web.Pages.ConfirmOrderModel
+@{
+    ViewData["Title"] = "Подтверждение заказа";
+}
+
+<h4 class="fw-bold mb-3">Подтверждение заказа</h4>
+
+@if (Model.SelectedProduct != null)
+{
+    <div class="border rounded p-4 shadow-sm bg-white" style="max-width: 700px;">
+        <div class="row align-items-center mb-3">
+            <div class="col-4 text-center">
+                <img src="~/images/@Model.SelectedProduct.Photo" alt="@Model.SelectedProduct.Title"
+                     style="width: 120px; height: 160px; object-fit: contain;"
+                     onerror="this.src='/images/picture.png'" />
+            </div>
+            <div class="col-8">
+                <h5 class="fw-bold">@Model.SelectedProduct.Title</h5>
+                <p class="mb-1"><strong>Автор:</strong> @Model.SelectedProduct.Authors</p>
+                <p class="mb-1"><strong>Производитель:</strong> @Model.SelectedProduct.Manufacturer</p>
+                <p class="mb-2"><strong>Цена за единицу:</strong> @Model.SelectedProduct.FinalPrice.ToString("N2") руб.</p>
+            </div>
+        </div>
+
+        <form method="post">
+            <input type="hidden" asp-for="Article" />
+
+            <div class="mb-3" style="max-width: 200px;">
+                <label asp-for="Quantity" class="form-label fw-bold">Количество (шт.):</label>
+                <input asp-for="Quantity" type="number" min="1" max="99" class="form-control" />
+            </div>
+
+            <div class="d-flex gap-2">
+                <a asp-page="/Index" class="btn btn-secondary">Отмена</a>
+                <button type="submit" class="btn btn-accent">Оформить заказ</button>
+            </div>
+        </form>
+    </div>
+}

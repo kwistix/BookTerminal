@@ -1,0 +1,59 @@
+﻿<Window x:Class="BookTerminal.Desktop.Windows.OrderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:BookTerminal.Desktop.Windows"
+        mc:Ignorable="d"
+        Title="Просмотр и оформление заказа"
+        Height="550" Width="800"
+        MinHeight="450" MinWidth="650"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource PrimaryBackgroundBrush}"
+        Icon="/Resources/icon.ico">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Text="Текущий заказ" FontSize="20" FontWeight="Bold" DockPanel.Dock="Left"/>
+            <TextBlock x:Name="ClientNameTextBlock" FontWeight="Bold" VerticalAlignment="Center" DockPanel.Dock="Right"/>
+        </DockPanel>
+
+        <DataGrid Grid.Row="1" x:Name="OrderItemsGrid" AutoGenerateColumns="False" CanUserAddRows="False"
+                  HeadersVisibility="Column" GridLinesVisibility="Horizontal">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Артикул" Binding="{Binding Product.Article}" IsReadOnly="True" Width="90"/>
+                <DataGridTextColumn Header="Наименование" Binding="{Binding Product.Title}" IsReadOnly="True" Width="*"/>
+                <DataGridTextColumn Header="Цена (руб.)" Binding="{Binding Product.FinalPrice, StringFormat={}{0:N2}}" IsReadOnly="True" Width="110"/>
+                <DataGridTemplateColumn Header="Количество" Width="110">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBox Text="{Binding Quantity, UpdateSourceTrigger=PropertyChanged}"
+                                     TextChanged="QuantityTextBox_TextChanged" Padding="3"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTextColumn Header="Сумма (руб.)" Binding="{Binding TotalItemPrice, StringFormat={}{0:N2}}" IsReadOnly="True" Width="120"/>
+                <DataGridTemplateColumn Header="Действие" Width="90">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="Удалить" Tag="{Binding}" Click="RemoveItemButton_Click" Padding="5,2"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <DockPanel Grid.Row="2" Margin="0,15,0,0">
+            <TextBlock x:Name="TotalSumTextBlock" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" DockPanel.Dock="Left"/>
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                <Button Content="Назад" Padding="12,6" Margin="0,0,10,0" Click="BackButton_Click"/>
+                <Button Content="Оформить заказ" Style="{StaticResource AccentButtonStyle}" Click="SubmitOrderButton_Click"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>
